@@ -8,32 +8,85 @@ const addTaskButton = document.getElementById("addTaskButton");
 const taskInput = document.getElementById("taskInput");
 const taskList = document.getElementById("taskList");
 
-addTaskButton.addEventListener("click", function () {
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
-    const newTask = taskInput.value;
+function displayTasks() {
 
-    if (newTask !== "") {
-const li = document.createElement("li");
+    taskList.innerHTML = "";
 
-li.textContent = newTask;
+    tasks.forEach(function(task, index) {
 
-const deleteButton = document.createElement("button");
+        const li = document.createElement("li");
+const checkbox = document.createElement("input");
 
-deleteButton.textContent = "Delete";
+checkbox.type = "checkbox";
 
-deleteButton.addEventListener("click", function () {
-    li.remove();
+checkbox.checked = task.completed;
+
+checkbox.addEventListener("change", function () {
+
+    task.completed = checkbox.checked;
+
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+
+    displayTasks();
+
+    updateProgress();
+
 });
 
-li.appendChild(deleteButton);
+li.appendChild(checkbox);
 
-taskList.appendChild(li);
+li.appendChild(document.createTextNode(task.text));
 
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", function() {
+
+            tasks.splice(index, 1);
+
+            localStorage.setItem("tasks", JSON.stringify(tasks));
+
+            displayTasks();
+updateProgress();
+        });
+
+        li.appendChild(deleteButton);
+
+        taskList.appendChild(li);
+
+    });
+
+}
+
+addTaskButton.addEventListener("click", function() {
+
+    const newTask = taskInput.value.trim();
+
+    if (newTask !== "") {
+
+    tasks.push({
+
+    text: newTask,
+
+    completed: false
+
+});
+
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+
+        displayTasks();
+updateProgress();
         taskInput.value = "";
 
     }
 
 });
+
+displayTasks();
+updateProgress();
 const darkModeButton = document.getElementById("darkModeButton");
 
 darkModeButton.addEventListener("click", function () {
@@ -67,30 +120,42 @@ function updateTimer(){
     `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
 
 }
+startTimer.addEventListener("click", function () {
 
-startTimer.addEventListener("click", function(){
+    if (timerInterval !== null) {
+        return; // Timer is already running
+    }
 
-    if(timerInterval === null){
+    if (time === 0) {
 
-        let minutes = document.getElementById("minutesInput").value;
+        let minutes = parseInt(document.getElementById("minutesInput").value);
 
-        if(time === 0){
-            time = minutes * 60;
+        if (isNaN(minutes) || minutes <= 0) {
+            alert("Please enter a valid number of minutes.");
+            return;
         }
 
-        timerInterval = setInterval(function(){
-
-            if(time > 0){
-
-                time--;
-
-                updateTimer();
-
-            }
-
-        },1000);
-
+        time = minutes * 60;
+        updateTimer();
     }
+
+    timerInterval = setInterval(function () {
+
+        if (time > 0) {
+
+            time--;
+            updateTimer();
+
+        } else {
+
+            clearInterval(timerInterval);
+            timerInterval = null;
+
+            alert("🎉 Study session completed!");
+
+        }
+
+    }, 1000);
 
 });
 
@@ -103,8 +168,7 @@ pauseTimer.addEventListener("click", function(){
 
 });
 
-
-resetTimer.addEventListener("click", function(){
+resetTimer.addEventListener("click", function () {
 
     clearInterval(timerInterval);
 
@@ -112,6 +176,101 @@ resetTimer.addEventListener("click", function(){
 
     time = 0;
 
+    document.getElementById("minutesInput").value = "";
+
     timerDisplay.textContent = "00:00";
 
 });
+const noteInput = document.getElementById("noteInput");
+const saveNote = document.getElementById("saveNote");
+const notesList = document.getElementById("notesList");
+
+
+let notes = JSON.parse(localStorage.getItem("notes")) || [];
+
+
+
+function displayNotes(){
+
+    notesList.innerHTML = "";
+
+    notes.forEach(function(note, index){
+
+        const li = document.createElement("li");
+
+        li.textContent = note;
+
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+
+
+        deleteButton.addEventListener("click", function(){
+
+            notes.splice(index, 1);
+
+            localStorage.setItem("notes", JSON.stringify(notes));
+
+            displayNotes();
+
+        });
+
+
+        li.appendChild(deleteButton);
+
+        notesList.appendChild(li);
+
+    });
+
+}
+
+
+
+saveNote.addEventListener("click", function(){
+
+    const note = noteInput.value;
+
+
+    if(note !== ""){
+
+        notes.push(note);
+
+
+        localStorage.setItem("notes", JSON.stringify(notes));
+
+
+        noteInput.value = "";
+
+
+        displayNotes();
+    }
+
+});
+
+
+
+displayNotes();
+function updateProgress(){
+
+    const total = tasks.length;
+
+    const completed = tasks.filter(task => task.completed).length;
+
+    document.getElementById("completedTasks").textContent = completed;
+
+    document.getElementById("totalTasks").textContent = total;
+
+    let percent = 0;
+
+    if(total > 0){
+
+        percent = Math.round((completed / total) * 100);
+
+    }
+
+    document.getElementById("progressBar").value = percent;
+
+    document.getElementById("progressPercent").textContent = percent + "%";
+
+}

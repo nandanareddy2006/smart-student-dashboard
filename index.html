@@ -8,13 +8,19 @@
 </head>
 <body>
     <header>
-    <h1>Smart Student Dashboard</h1>
+
+    <div class="header-left">
+        <h1>🎓 Smart Student Dashboard</h1>
+        <p>Stay focused. Stay consistent.</p>
+    </div>
 
     <nav>
+
         <a href="#">Home</a>
         <a href="#">Tasks</a>
         <a href="#">Notes</a>
-        <a href="#">Progress</a>
+        <a href="#">Timer</a>
+
     </nav>
 
     <button id="darkModeButton">🌙 Dark Mode</button>
@@ -32,6 +38,7 @@
 
     <p id="message"></p>
 </div>
+
     </div>
 
     <div class="card">
@@ -42,11 +49,7 @@
 
     <button id="addTaskButton">Add Task</button>
 
-    <ul id="taskList">
-        <li>Learn HTML</li>
-        <li>Learn CSS</li>
-        <li>Practice VS Code</li>
-    </ul>
+    <ul id="taskList"></ul>
     </div>
 <div class="card">
 
@@ -56,7 +59,7 @@
 
     <input type="number" id="minutesInput" placeholder="Enter minutes">
 
-    <h1 id="timer">25:00</h1>
+   <h1 id="timer">00:00</h1>
 
     <button id="startTimer">Start</button>
 
@@ -67,18 +70,46 @@
 
 
 </div>
+<div class="card">
+
+    <h2>Notes</h2>
+
+    <textarea id="noteInput" placeholder="Write your note"></textarea>
+
+    <button id="saveNote">Save Note</button>
+
+    <ul id="notesList"></ul>
+
+</div>
     <div class="card">
         <h2>Quote</h2>
         <p>"Small progress every day leads to big success."</p>
     </div>
 
 </div>
+<div class="card">
+
+    <h2>📊 Progress Tracker</h2>
+
+    <p>Completed Tasks: <span id="completedTasks">0</span></p>
+
+    <p>Total Tasks: <span id="totalTasks">0</span></p>
+
+    <progress id="progressBar" value="0" max="100"></progress>
+
+    <p><span id="progressPercent">0%</span> Completed</p>
+
+</div>
 </body>
 <footer>
-    <p>Created by Nandana</p>
-</footer>
 
-<script src="script.js"></script>
+<p>Made with ❤️ by Nandana | Smart Student Dashboard 2026</p>
+
+</footer>
+<script src="tasks.js"></script>
+<script src="timer.js"></script>
+<script src="notes.js"></script>
+<script src="theme.js"></script>
 
 </body>
 </script>

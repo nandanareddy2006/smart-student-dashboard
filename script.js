@@ -274,3 +274,62 @@ function updateProgress(){
     document.getElementById("progressPercent").textContent = percent + "%";
 
 }
+// ===========================
+// AI STUDY ASSISTANT
+// ===========================
+
+const API_KEY = "";
+
+const askAIButton = document.getElementById("askAI");
+const aiQuestion = document.getElementById("aiQuestion");
+const aiAnswer = document.getElementById("aiAnswer");
+
+askAIButton.addEventListener("click", async function () {
+
+    const question = aiQuestion.value.trim();
+
+    if (question === "") {
+        aiAnswer.textContent = "Please enter a question.";
+        return;
+    }
+
+    aiAnswer.textContent = "Thinking...";
+
+    try {
+
+        const response = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    contents: [
+                        {
+                            parts: [
+                                {
+                                    text: question
+                                }
+                            ]
+                        }
+                    ]
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        aiAnswer.textContent =
+            data.candidates[0].content.parts[0].text;
+
+    } catch (error) {
+
+        console.error(error);
+
+        aiAnswer.textContent =
+            "Something went wrong.";
+
+    }
+
+});

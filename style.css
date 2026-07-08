@@ -181,9 +181,37 @@ margin:15px 0;
     border: none;
     padding: 6px 12px;
     border-radius: 6px;
+
     cursor: pointer;
 }
 
 #taskList li button:hover {
     background-color: #c0392b;
+}
+#aiQuestion {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+#askAI {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#askAI:hover {
+    background-color: #45a049;
+}
+
+#aiAnswer {
+    margin-top: 15px;
+    line-height: 1.6;
 }

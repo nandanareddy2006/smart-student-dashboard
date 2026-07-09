@@ -103,7 +103,12 @@
 <div class="card">
 
 <h2>🤖 AI Study Assistant</h2>
-
+<div class="ai-buttons">
+    <button id="explainBtn">📘 Explain Topic</button>
+    <button id="quizBtn">❓ Generate Quiz</button>
+    <button id="summaryBtn">📝 Summarize</button>
+    <button id="codeBtn">💻 Explain Code</button>
+</div>
 <input
 type="text"
 id="aiQuestion"
@@ -112,8 +117,53 @@ placeholder="Ask your study question">
 <button id="askAI">
 Ask AI
 </button>
+<div id="aiAnswer" class="ai-response">
+    🤖 AI response will appear here...
+</div>
 
-<p id="aiAnswer"></p>
+</div>
+<div class="card">
+
+    <h2>📅 AI Study Planner</h2>
+
+    <input 
+    type="text" 
+    id="studyGoal"
+    placeholder="Example: Java exam in 7 days">
+
+    <button id="createPlan">
+        Create Plan
+    </button>
+
+    <div id="studyPlan">
+        Your study plan will appear here...
+    </div>
+
+</div>
+<div class="card">
+
+    <h2>📝 AI Quiz Generator</h2>
+
+    <input 
+    type="text"
+    id="quizTopic"
+    placeholder="Enter topic (Example: Java)">
+
+
+    <input 
+    type="number"
+    id="quizCount"
+    placeholder="Number of questions">
+
+
+    <button id="generateQuiz">
+        Generate Quiz
+    </button>
+
+
+    <div id="quizResult">
+        Your quiz will appear here...
+    </div>
 
 </div>
 </body>

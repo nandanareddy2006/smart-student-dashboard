@@ -279,7 +279,39 @@ function updateProgress(){
 // ===========================
 
 const API_KEY = "";
+async function askGemini(prompt){
 
+    const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,
+        {
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+
+                contents:[
+                    {
+                        parts:[
+                            {
+                                text:prompt
+                            }
+                        ]
+                    }
+                ]
+
+            })
+        }
+    );
+
+
+    const data = await response.json();
+
+    return data.candidates[0].content.parts[0].text;
+
+}
 const askAIButton = document.getElementById("askAI");
 const aiQuestion = document.getElementById("aiQuestion");
 const aiAnswer = document.getElementById("aiAnswer");
@@ -293,8 +325,7 @@ askAIButton.addEventListener("click", async function () {
         return;
     }
 
-    aiAnswer.textContent = "Thinking...";
-
+   aiAnswer.textContent = "🤖 AI is thinking...";
     try {
 
         const response = await fetch(
@@ -327,8 +358,123 @@ askAIButton.addEventListener("click", async function () {
 
         console.error(error);
 
-        aiAnswer.textContent =
-            "Something went wrong.";
+       aiAnswer.textContent =
+"❌ Unable to connect with AI. Please try again.";
+
+    }
+
+});
+const explainBtn = document.getElementById("explainBtn");
+const quizBtn = document.getElementById("quizBtn");
+const summaryBtn = document.getElementById("summaryBtn");
+const codeBtn = document.getElementById("codeBtn");
+explainBtn.addEventListener("click", function () {
+    aiQuestion.value = "Explain ";
+});
+
+quizBtn.addEventListener("click", function () {
+    aiQuestion.value = "Generate 5 quiz questions on ";
+});
+
+summaryBtn.addEventListener("click", function () {
+    aiQuestion.value = "Summarize the following notes: ";
+});
+
+codeBtn.addEventListener("click", function () {
+    aiQuestion.value = "Explain this code: ";
+});
+const createPlan = document.getElementById("createPlan");
+const studyGoal = document.getElementById("studyGoal");
+const studyPlan = document.getElementById("studyPlan");
+createPlan.addEventListener("click", async function(){
+
+    const goal = studyGoal.value.trim();
+
+    if(goal === ""){
+        studyPlan.textContent =
+        "Please enter your study goal.";
+        return;
+    }
+
+
+    studyPlan.textContent =
+    "🤖 Creating your study plan...";
+
+
+    const prompt = `
+    Create a detailed study plan for a student.
+
+    Goal:
+    ${goal}
+
+    Give a day-wise plan with topics and tasks.
+    `;
+
+
+    const answer = await askGemini(prompt);
+
+
+    studyPlan.textContent = answer;
+
+
+});
+const generateQuiz =
+document.getElementById("generateQuiz");
+
+const quizTopic =
+document.getElementById("quizTopic");
+
+const quizCount =
+document.getElementById("quizCount");
+
+const quizResult =
+document.getElementById("quizResult");
+generateQuiz.addEventListener("click", async function(){
+
+    const topic = quizTopic.value.trim();
+    const count = quizCount.value;
+
+
+    if(topic === "" || count === ""){
+        quizResult.textContent =
+        "Please enter topic and number of questions.";
+        return;
+    }
+
+
+    quizResult.textContent =
+    "🤖 Generating quiz...";
+
+
+    const prompt = `
+    Create ${count} multiple choice questions for a student.
+
+    Topic: ${topic}
+
+    Include:
+    1. Question
+    2. Four options (A, B, C, D)
+    3. Correct answer
+    4. Short explanation
+
+    Make it suitable for exam preparation.
+    `;
+
+
+    try {
+
+        const answer = await askGemini(prompt);
+
+        quizResult.textContent = answer;
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+        quizResult.textContent =
+        "❌ Unable to generate quiz.";
 
     }
 
